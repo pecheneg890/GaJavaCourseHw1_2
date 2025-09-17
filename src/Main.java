@@ -2,6 +2,37 @@ import java.util.Scanner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+/**
+ * Возможные операции
+ */
+enum Operation {
+    SUM("+"),
+    SUBTRACT("-"),
+    MULTIPLY("*"),
+    DIVIDE("/"),
+    INT_DIVIDE("//"),
+    POWER("^"),
+    REMAINDER("%");
+
+    private final String symbol;
+
+    Operation(String symbol) {
+        this.symbol = symbol;
+    }
+
+    /**
+     * Операция из символа
+     */
+    public static Operation fromSymbol(String symbol) {
+        for (Operation operation : values()) {
+            if (operation.symbol.equals(symbol)) {
+                return operation;
+            }
+        }
+        throw new IllegalArgumentException("Операция не найдена");
+    }
+}
+
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -36,31 +67,31 @@ public class Main {
 
         //выделение аргументов и оператора
         int a = Integer.parseInt(group[0]);
-        String operand = group[1];
+        Operation operand = Operation.fromSymbol(group[1]);
         int b = Integer.parseInt(group[2]);
 
         //вычисление результата
         try {
             switch (operand) {
-                case "+":
+                case SUM:
                     result = String.valueOf(sum(a, b));
                     break;
-                case "-":
+                case SUBTRACT:
                     result = String.valueOf(subtract(a, b));
                     break;
-                case "*":
+                case MULTIPLY:
                     result = String.valueOf(multiply(a, b));
                     break;
-                case "/":
+                case DIVIDE:
                     result = String.valueOf(divide(a, b));
                     break;
-                case "//":
+                case INT_DIVIDE:
                     result = String.valueOf(integerDivide(a, b));
                     break;
-                case "^":
+                case POWER:
                     result = String.valueOf(power(a, b));
                     break;
-                case "%":
+                case REMAINDER:
                     result = String.valueOf(getRemainder(a, b));
             }
             System.out.println("Результат: " + result);
